@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — CodeSphere Academy</title>
+<style>
+:root {
+  --bg:#f7f9fc; --accent:#0f62fe; --accent-hover:#094bb5; --text:#111; --card-bg:#fff; --radius:12px;
+}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);display:flex;flex-direction:column;min-height:100vh;}
+header{padding:16px 24px;background:var(--card-bg);display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+header a{margin-left:16px;text-decoration:none;color:var(--text);font-weight:600;}
+header a:hover{color:var(--accent);}
+.container{flex:1;display:flex;align-items:center;justify-content:center;}
+.card{background:var(--card-bg);padding:40px;border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,0,0,0.1);width:100%;max-width:400px;}
+.card h2{text-align:center;margin-bottom:24px;}
+.card input{width:100%;padding:12px;margin-bottom:16px;border-radius:8px;border:1px solid #ccc;font-size:16px;}
+.card button{width:100%;padding:12px;background:var(--accent);color:white;font-size:16px;border:none;border-radius:8px;cursor:pointer;}
+.card button:hover{background:var(--accent-hover);}
+.switch-link{text-align:center;margin-top:16px;}
+.switch-link a{text-decoration:none;color:var(--accent);}
+.switch-link a:hover{color:var(--accent-hover);}
+</style>
+</head>
+<body>
+<header>
+  <h1>CodeSphere Academy</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>Register</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+    <button onclick="register()">Register</button>
+    <div class="switch-link">
+      <p>Already have an account? <a href="login.html">Login Here</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+function register(){
+  const username=document.getElementById('username').value;
+  const email=document.getElementById('email').value;
+  const pass=document.getElementById('password').value;
+  const confirm=document.getElementById('confirmPassword').value;
+  if(!username||!email||!pass||!confirm){ alert('Please fill all fields'); return;}
+  if(pass!==confirm){ alert('Passwords do not match'); return;}
+  alert('Registered successfully!');
+  localStorage.setItem('loggedIn','true');
+  window.location.href='index.html';
+}
+</script>
+</body>
+</html>

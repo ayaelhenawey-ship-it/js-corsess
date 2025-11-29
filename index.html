@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeSphere Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="WhatsApp Image 2025-11-22 at 3.27.25 PM.jpeg">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --bg-dark: #1c1c1e;
+      --text: #111;
+      --text-dark: #eee;
+      --accent: #0f62fe;
+      --accent-dark: #2e8bff;
+      --card-bg: #fff;
+      --card-bg-dark: #2c2c2c;
+      --muted: #555;
+      --muted-dark: #aaa;
+      --radius: 12px;
+      --shadow: rgba(0, 0, 0, 0.08);
+      --shadow-dark: rgba(0, 0, 0, 0.5);
+      --btn-hover: #094bb5;
+      --btn-logout: #d4002a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: all 0.3s;
+    }
+
+    body.dark {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    header {
+      padding: 16px 32px;
+      background: var(--card-bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    body.dark header {
+      background: var(--card-bg-dark);
+      box-shadow: 0 2px 6px var(--shadow-dark);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+      color: var(--accent);
+    }
+
+    body.dark header h1 {
+      color: var(--accent-dark);
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    body.dark nav a {
+      color: var(--text-dark);
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .top-buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .toggle-btn {
+      background: #ddd;
+    }
+
+    .toggle-btn:hover {
+      background: #ccc;
+    }
+
+    .auth-btn {
+      background: var(--accent);
+      color: white;
+    }
+
+    .auth-btn:hover {
+      background: var(--btn-hover);
+    }
+
+    .logout-btn {
+      background: #ff4b5c;
+      color: white;
+    }
+
+    .logout-btn:hover {
+      background: var(--btn-logout);
+    }
+
+    .section {
+      padding: 80px 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section h2 {
+      font-size: 32px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url('./sChatGPT\ Image\ Nov\ 23\,\ 2025\,\ 02_26_52\ PM.png') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 150px 32px;
+      border-radius: 12px;
+      margin-bottom: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      margin: 0 0 16px;
+      text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero p {
+      font-size: 22px;
+      max-width: 750px;
+      margin: 0 auto;
+      text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 20px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: 0.3s, transform 0.3s;
+    }
+
+    body.dark .card {
+      background: var(--card-bg-dark);
+      box-shadow: 0 6px 20px var(--shadow-dark);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 30px var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 10px 0;
+      font-size: 20px;
+    }
+
+    .card p {
+      margin: 0 0 12px 0;
+      color: var(--muted);
+    }
+
+    body.dark .card p {
+      color: var(--muted-dark);
+    }
+
+    .card .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .card button.open {
+      background: var(--accent);
+      color: white;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    body.dark .card button.open {
+      background: var(--accent-dark);
+    }
+
+    .modal-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-bg.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card-bg);
+      padding: 30px;
+      border-radius: 16px;
+      max-width: 500px;
+      width: 90%;
+      position: relative;
+    }
+
+    body.dark .modal {
+      background: var(--card-bg-dark);
+    }
+
+    .modal .close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 24px;
+      background: none;
+      color: #333;
+      border: none;
+      cursor: pointer;
+    }
+
+    body.dark .modal .close {
+      color: #eee;
+    }
+
+    #pagination {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    #pagination button {
+      margin: 0 5px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #eee;
+      color: #333;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    #pagination button:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    #pagination button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .about-content {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .about-content img {
+      max-width: 450px;
+      width: 100%;
+      border-radius: 12px;
+      flex: 1;
+    }
+
+    .about-content div {
+      flex: 2;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      justify-items: center;
+      margin-top: 40px;
+    }
+
+    .contact-card {
+      background: var(--card-bg);
+      padding: 25px 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px var(--shadow);
+      text-align: center;
+      transition: 0.3s, transform 0.3s;
+      width: 100%;
+    }
+
+    body.dark .contact-card {
+      background: var(--card-bg-dark);
+      box-shadow: 0 6px 20px var(--shadow-dark);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px var(--shadow);
+    }
+
+    .contact-card h3 {
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .contact-card p {
+      margin: 6px 0;
+      color: var(--muted);
+    }
+
+    body.dark .contact-card p {
+      color: var(--muted-dark);
+    }
+
+    footer {
+      padding: 32px;
+      text-align: center;
+      background: var(--card-bg);
+      border-top: 1px solid #ddd;
+      margin-top: 60px;
+    }
+
+    body.dark footer {
+      background: var(--card-bg-dark);
+    }
+
+    @media(max-width:768px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .about-content {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>CodeSphere Academy</h1>
+    <div class="top-buttons">
+      <button class="toggle-btn" id="modeBtn">🌙 Dark Mode</button>
+      <button class="auth-btn" id="loginBtn">Login</button>
+      <button class="auth-btn" id="registerBtn">Register</button>
+      <button class="logout-btn" id="logoutBtn" style="display:none;">Logout</button>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#coursesSection">Courses</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <h1>Learn Coding & Tech Skills</h1>
+    <p>Join thousands of students worldwide and level up your coding skills with interactive courses.</p>
+  </section>
+
+  <section class="section" id="coursesSection">
+    <h2>Our Courses</h2>
+    <div class="cards" id="courses"></div>
+    <div id="pagination"></div>
+  </section>
+
+  <section class="section" id="about">
+    <h2>About Us</h2>
+    <div class="about-content">
+      <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?fit=crop&w=600&q=80" alt="About Image">
+      <div>
+        <p>CodeSphere Academy empowers learners with cutting-edge coding skills. Courses cover web development,
+          programming languages, frameworks, and CS fundamentals. Learn with projects, expert instructors, and community
+          support to reach your goals faster.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div style="font-size:32px;margin-bottom:10px;">📧</div>
+        <h3>Email</h3>
+        <p>info@codesphere.com</p>
+      </div>
+      <div class="contact-card">
+        <div style="font-size:32px;margin-bottom:10px;">📞</div>
+        <h3>Phone</h3>
+        <p>+20 111 222 3333</p>
+      </div>
+      <div class="contact-card">
+        <div style="font-size:32px;margin-bottom:10px;">📍</div>
+        <h3>Address</h3>
+        <p>123 Tech Avenue, Cairo, Egypt</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 CodeSphere Academy — Designed by Aya Elhenawey
+  </footer>
+
+  <template id="cardTpl">
+    <article class="card">
+      <h3 class="title"></h3>
+      <p class="desc"></p>
+      <div class="meta">
+        <span class="level"></span>
+        <button class="open">Open</button>
+      </div>
+    </article>
+  </template>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <button class="close" id="modalClose">&times;</button>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+      <p id="modalLevel"></p>
+    </div>
+  </div>
+
+  <script>
+    // Courses
+    const courseList = [
+      { title: 'JavaScript Essentials', desc: 'Learn JS fundamentals', level: 'Beginner' },
+      { title: 'Advanced CSS Layouts', desc: 'Grid, Flexbox, Responsive design', level: 'Intermediate' },
+      { title: 'PHP for Beginners', desc: 'Server-side basics', level: 'Beginner' },
+      { title: 'React Fast Start', desc: 'Build interactive UIs', level: 'Advanced' },
+      { title: 'Python Programming', desc: 'Learn Python basics', level: 'Beginner' },
+      { title: 'Node.js Essentials', desc: 'Backend with Node.js', level: 'Intermediate' },
+      { title: 'HTML & CSS Fundamentals', desc: 'Frontend basics', level: 'Beginner' },
+      { title: 'Data Structures', desc: 'Core CS concepts', level: 'Intermediate' },
+      { title: 'Algorithms', desc: 'Learn algorithms', level: 'Advanced' },
+      { title: 'Vue.js Essentials', desc: 'Frontend framework', level: 'Beginner' },
+      { title: 'Angular Basics', desc: 'Learn Angular', level: 'Beginner' },
+      { title: 'Database Design', desc: 'Relational databases', level: 'Intermediate' },
+      { title: 'MySQL Fundamentals', desc: 'Database basics', level: 'Beginner' },
+      { title: 'MongoDB Basics', desc: 'NoSQL fundamentals', level: 'Intermediate' },
+      { title: 'REST API Development', desc: 'Build APIs', level: 'Advanced' },
+      { title: 'Git & GitHub', desc: 'Version control', level: 'Beginner' },
+      { title: 'TypeScript Essentials', desc: 'Typed JS', level: 'Intermediate' },
+      { title: 'Bootstrap 5', desc: 'Frontend framework', level: 'Beginner' },
+      { title: 'SASS Basics', desc: 'CSS preprocessor', level: 'Beginner' },
+      { title: 'Webpack Intro', desc: 'Module bundler', level: 'Intermediate' },
+      { title: 'React Native', desc: 'Mobile apps', level: 'Advanced' },
+      { title: 'D3.js Data Viz', desc: 'Data visualization', level: 'Intermediate' },
+      { title: 'Python Django', desc: 'Web apps with Django', level: 'Advanced' },
+      { title: 'Flask Basics', desc: 'Python web apps', level: 'Beginner' },
+      { title: 'Machine Learning Intro', desc: 'AI basics', level: 'Advanced' }
+    ];
+
+    const coursesPerPage = 25;
+    let currentPage = 1;
+    const totalCourses = 100;
+    const allCourses = [];
+    for (let i = 1; i <= totalCourses; i++) {
+      const c = courseList[(i - 1) % courseList.length];
+      allCourses.push({ ...c, title: `${c.title} ${i}` });
+    }
+
+    const container = document.getElementById('courses');
+    const tpl = document.getElementById('cardTpl');
+
+    function renderCourses(page = 1) {
+      container.innerHTML = '';
+      const start = (page - 1) * coursesPerPage;
+      const end = start + coursesPerPage;
+      const pageCourses = allCourses.slice(start, end);
+      pageCourses.forEach((c) => {
+        const node = tpl.content.cloneNode(true);
+        node.querySelector('.title').innerText = c.title;
+        node.querySelector('.desc').innerText = c.desc;
+        node.querySelector('.level').innerText = c.level;
+        node.querySelector('button.open').addEventListener('click', () => openCourse(c));
+        container.appendChild(node);
+      });
+      renderPagination();
+    }
+
+    function renderPagination() {
+      const pagination = document.getElementById('pagination');
+      pagination.innerHTML = '';
+      const totalPages = Math.ceil(allCourses.length / coursesPerPage);
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement('button');
+        btn.innerText = i;
+        btn.className = (i === currentPage) ? 'active' : '';
+        btn.onclick = () => { currentPage = i; renderCourses(currentPage); }
+        pagination.appendChild(btn);
+      }
+    }
+
+    // Modal
+    function openCourse(c) {
+      document.getElementById('modalTitle').innerText = c.title;
+      document.getElementById('modalDesc').innerText = c.desc;
+      document.getElementById('modalLevel').innerText = 'Level: ' + c.level;
+      document.getElementById('modalBg').classList.add('active');
+    }
+    document.getElementById('modalClose').addEventListener('click', () => document.getElementById('modalBg').classList.remove('active'));
+
+    // Dark mode
+    document.getElementById('modeBtn').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      document.getElementById('modeBtn').innerText = document.body.classList.contains('dark') ? '☀️ Light Mode' : '🌙 Dark Mode';
+    });
+
+    // Auth simulation
+    const loginBtn = document.getElementById('loginBtn');
+    const registerBtn = document.getElementById('registerBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    let loggedIn = false;
+    loginBtn.onclick = () => { loggedIn = true; toggleAuth(); alert('Logged in!'); };
+    registerBtn.onclick = () => { loggedIn = true; toggleAuth(); alert('Registered!'); };
+    logoutBtn.onclick = () => { loggedIn = false; toggleAuth(); alert('Logged out!'); };
+    function toggleAuth() {
+      loginBtn.style.display = loggedIn ? 'none' : 'inline-block';
+      registerBtn.style.display = loggedIn ? 'none' : 'inline-block';
+      logoutBtn.style.display = loggedIn ? 'inline-block' : 'none';
+    }
+
+    renderCourses(currentPage);
+  </script>
+
+</body>
+
+</html>
